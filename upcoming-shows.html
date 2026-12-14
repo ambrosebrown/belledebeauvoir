@@ -4,100 +4,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Upcoming performances by Belle de Beauvoir across India and Australia.">
+<meta name="theme-color" content="#080305">
+
 <title>Upcoming Shows | Belle de Beauvoir</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
 <style>
-* {
-  box-sizing: border-box;
-}
+/* UPCOMING SHOWS PAGE */
 
-body {
-  margin: 0;
-  background: #f2efe9;
-  color: #24211f;
-  font-family: Arial, sans-serif;
-}
-
-.upcoming-shows {
-  padding: clamp(30px, 5vw, 80px);
+.shows-page {
+  flex: 1;
+  width: 100%;
+  padding: 65px 7% 100px;
+  background: #080305;
 }
 
 .shows-heading {
   max-width: 1200px;
-  margin: 0 auto 40px;
+  margin: 0 auto 65px;
+  text-align: center;
 }
 
-.eyebrow {
-  font-size: 12px;
-  letter-spacing: 2px;
+.shows-eyebrow {
+  color: #d9aeb7;
+  font-size: 13px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #746b63;
 }
 
 .shows-heading h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(48px, 8vw, 100px);
-  font-weight: normal;
-  letter-spacing: -4px;
-  margin: 10px 0;
+  margin: 12px 0;
+  color: #f8f2ee;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(48px, 7vw, 86px);
+  font-weight: 400;
 }
 
 .shows-intro {
-  color: #746b63;
-  font-size: 15px;
+  color: #c9b9b8;
+  font-size: clamp(19px, 2vw, 25px);
+  font-style: italic;
+}
+
+.shows-divider {
+  width: 65px;
+  height: 2px;
+  margin: 28px auto 0;
+  background: #a00028;
 }
 
 .shows-grid {
-  max-width: 1200px;
+  max-width: 1250px;
   margin: auto;
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 25px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 35px;
+  align-items: start;
 }
 
 .show-card {
   display: flex;
   flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-  background: #e7e1d8;
   overflow: hidden;
-  padding-bottom: 18px;
+  color: #f8f2ee;
+  text-decoration: none;
+  background: #200006;
+  border-bottom: 3px solid #a00028;
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 
-.show-card img {
-  display: block;
+.show-card:hover {
+  transform: translateY(-5px);
+  background: #30000c;
+}
+
+.show-image {
   width: 100%;
   height: 360px;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+  overflow: hidden;
+  background: #100004;
 }
 
-.show-card:hover img {
+.show-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.show-card:hover .show-image img {
   transform: scale(1.035);
 }
 
+.show-info {
+  padding: 24px 26px 30px;
+}
+
 .show-meta {
-  font-size: 11px;
-  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 12px;
+  color: #d9aeb7;
+  font-size: 12px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #746b63;
-  margin: 18px 18px 8px;
 }
 
 .show-title {
-  font-family: Georgia, serif;
-  font-size: clamp(22px, 3vw, 34px);
-  margin: 0 18px 8px;
+  margin: 0 0 12px;
+  color: #f8f2ee;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(27px, 3vw, 42px);
+  font-weight: 400;
+  line-height: 1.15;
 }
 
 .show-venue {
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
+  display: inline-block;
+  color: #e5b8c0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
-  color: #873d35;
-  margin: 0 18px;
+  transition: color 0.2s ease;
+}
+
+.show-card:hover .show-venue {
+  color: #fff;
 }
 
 .show-card--mumbai {
@@ -106,39 +145,78 @@ body {
 
 .show-card--perth {
   grid-column: 7 / span 6;
-  margin-top: 55px;
+  margin-top: 65px;
 }
 
 .show-card--adelaide {
   grid-column: 1 / span 8;
 }
 
-.show-card--adelaide img {
-  height: 470px;
+.show-card--adelaide .show-image {
+  height: 480px;
 }
 
 .show-card--bed {
   grid-column: 9 / span 4;
-  margin-top: 55px;
+  margin-top: 65px;
 }
 
-.show-card--bed img {
-  height: 470px;
+.show-card--bed .show-image {
+  height: 480px;
 }
 
 .show-card:focus-visible {
-  outline: 3px solid #873d35;
-  outline-offset: 4px;
+  outline: 2px solid #d9aeb7;
+  outline-offset: 5px;
 }
 
-@media (max-width: 700px) {
-  .upcoming-shows {
-    padding: 30px 16px;
+/* TABLET */
+
+@media (max-width: 900px) {
+  .shows-page {
+    padding: 50px 5% 75px;
+  }
+
+  .shows-grid {
+    gap: 22px;
+  }
+
+  .show-image {
+    height: 300px;
+  }
+
+  .show-card--adelaide .show-image,
+  .show-card--bed .show-image {
+    height: 380px;
+  }
+
+  .show-info {
+    padding: 20px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .shows-page {
+    padding: 42px 18px 65px;
+  }
+
+  .shows-heading {
+    margin-bottom: 38px;
+  }
+
+  .shows-heading h1 {
+    font-size: 48px;
+  }
+
+  .shows-intro {
+    font-size: 19px;
   }
 
   .shows-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 16px;
   }
 
   .show-card--mumbai,
@@ -149,31 +227,56 @@ body {
     margin-top: 0;
   }
 
-  .show-card img,
-  .show-card--adelaide img,
-  .show-card--bed img {
-    height: 230px;
+  .show-image,
+  .show-card--adelaide .show-image,
+  .show-card--bed .show-image {
+    height: 250px;
+  }
+
+  .show-info {
+    padding: 16px 13px 20px;
+  }
+
+  .show-meta {
+    font-size: 10px;
+    letter-spacing: 0.12em;
   }
 
   .show-title {
-    font-size: 21px;
+    font-size: 25px;
   }
 
-  .show-meta,
   .show-venue {
-    font-size: 9px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
   }
 }
 
 @media (max-width: 430px) {
   .shows-grid {
     grid-template-columns: 1fr;
+    gap: 25px;
   }
 
-  .show-card img,
-  .show-card--adelaide img,
-  .show-card--bed img {
-    height: 300px;
+  .show-image,
+  .show-card--adelaide .show-image,
+  .show-card--bed .show-image {
+    height: 330px;
+  }
+
+  .show-info {
+    padding: 20px;
+  }
+
+  .show-title {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .show-card,
+  .show-image img {
+    transition: none;
   }
 }
 </style>
@@ -181,18 +284,57 @@ body {
 
 <body>
 
-<section class="upcoming-shows">
+<header class="site-header">
+  <a class="brand" href="index.html">Belle de Beauvoir</a>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="upcoming-shows.html">Upcoming Shows</a>
+    <a href="#" data-placeholder>Repertoire</a>
+    <a href="#" data-placeholder>Bookings</a>
+    <a href="#" data-placeholder>Shop</a>
+    <a href="contact.html">Contact</a>
+
+    <div class="social-links">
+      <a href="https://www.instagram.com/belledebeauvoir/"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"
+            fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="12" cy="12" r="4"
+            fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="17.5" cy="6.8" r="1"
+            fill="currentColor"/>
+        </svg>
+      </a>
+
+      <a href="https://www.facebook.com/belledebeauvoirburlesque/"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor"
+            d="M13.5 21v-8h2.8l.4-3.1h-3.2v-2
+            c0-.9.3-1.5 1.6-1.5h1.7V3.6
+            c-.8-.1-1.7-.2-2.5-.2
+            -2.5 0-4.2 1.5-4.2 4.3v2.2H7.3V13h2.8v8z"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main class="shows-page">
 
   <header class="shows-heading">
-    <p class="eyebrow">
-      Belle de Beauvoir · 2027 touring season
-    </p>
+    <p class="shows-eyebrow">Belle de Beauvoir · 2027 touring season</p>
 
     <h1>Upcoming Shows</h1>
 
     <p class="shows-intro">
       Four shows. Three cities. One very busy year.
     </p>
+
+    <div class="shows-divider"></div>
   </header>
 
   <div class="shows-grid">
@@ -203,18 +345,16 @@ body {
        href="https://in.bookmyshow.com/events/blues-and-burlesque-greatest-bits-mumbai-fringe/etf8r56z9g"
        target="_blank" rel="noopener noreferrer">
 
-      <img src="images/mumbai-fringe.jpg"
-           alt="Blues and Burlesque Greatest Bits">
+      <div class="show-image">
+        <img src="images/mumbai-fringe.jpg"
+             alt="Blues and Burlesque Greatest Bits">
+      </div>
 
-      <span class="show-meta">01 / India</span>
-
-      <span class="show-title">
-        Blues &amp; Burlesque
-      </span>
-
-      <span class="show-venue">
-        Mumbai Fringe ↗
-      </span>
+      <div class="show-info">
+        <span class="show-meta">01 / India</span>
+        <h2 class="show-title">Blues &amp; Burlesque</h2>
+        <span class="show-venue">Mumbai Fringe ↗</span>
+      </div>
     </a>
 
     <!-- PERTH -->
@@ -223,18 +363,16 @@ body {
        href="https://fringeworld.com.au/whats-on/blues-and-burlesque-greatest-bits-fw2027"
        target="_blank" rel="noopener noreferrer">
 
-      <img src="images/perth-fringe.jpg"
-           alt="Blues and Burlesque with Pete Saunders">
+      <div class="show-image">
+        <img src="images/perth-fringe.jpg"
+             alt="Blues and Burlesque with Pete Saunders">
+      </div>
 
-      <span class="show-meta">02 / Australia</span>
-
-      <span class="show-title">
-        Blues &amp; Burlesque
-      </span>
-
-      <span class="show-venue">
-        Perth Fringe ↗
-      </span>
+      <div class="show-info">
+        <span class="show-meta">02 / Australia</span>
+        <h2 class="show-title">Blues &amp; Burlesque</h2>
+        <span class="show-venue">Perth Fringe ↗</span>
+      </div>
     </a>
 
     <!-- ADELAIDE BLUES AND BURLESQUE -->
@@ -243,18 +381,16 @@ body {
        href="https://adelaidefringe.com.au/fringetix/blues-and-burlesque-greatest-bits-af2027"
        target="_blank" rel="noopener noreferrer">
 
-      <img src="images/adelaide-fringe.jpg"
-           alt="Blues and Burlesque live on stage">
+      <div class="show-image">
+        <img src="images/adelaide-fringe.jpg"
+             alt="Blues and Burlesque live on stage">
+      </div>
 
-      <span class="show-meta">03 / Australia</span>
-
-      <span class="show-title">
-        Blues &amp; Burlesque
-      </span>
-
-      <span class="show-venue">
-        Adelaide Fringe ↗
-      </span>
+      <div class="show-info">
+        <span class="show-meta">03 / Australia</span>
+        <h2 class="show-title">Blues &amp; Burlesque</h2>
+        <span class="show-venue">Adelaide Fringe ↗</span>
+      </div>
     </a>
 
     <!-- BED -->
@@ -263,22 +399,36 @@ body {
        href="https://adelaidefringe.com.au/fringetix/bed-af2027"
        target="_blank" rel="noopener noreferrer">
 
-      <img src="images/bed-adelaide.jpg"
-           alt="The BED IN">
+      <div class="show-image">
+        <img src="images/bed-adelaide.jpg"
+             alt="The BED IN">
+      </div>
 
-      <span class="show-meta">04 / Australia</span>
-
-      <span class="show-title">
-        BED
-      </span>
-
-      <span class="show-venue">
-        Adelaide Fringe ↗
-      </span>
+      <div class="show-info">
+        <span class="show-meta">04 / Australia</span>
+        <h2 class="show-title">BED</h2>
+        <span class="show-venue">Adelaide Fringe ↗</span>
+      </div>
     </a>
 
   </div>
-</section>
+</main>
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> Belle de Beauvoir</span>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+document.querySelectorAll("[data-placeholder]").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    alert("This page will be connected when it is ready.");
+  });
+});
+</script>
 
 </body>
 </html>
