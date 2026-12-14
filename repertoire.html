@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore the singing, hosting, burlesque and original productions of Belle de Beauvoir.">
+<meta name="theme-color" content="#080305">
+
+<title>Repertoire | Belle de Beauvoir</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+<style>
+.performances-page {
+  flex: 1;
+  background: #080305;
+  padding: 65px 7% 100px;
+}
+
+.performances-heading {
+  max-width: 1100px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #d9aeb7;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.performances-heading h1 {
+  margin: 12px 0;
+  color: #f8f2ee;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(50px, 7vw, 86px);
+  font-weight: 400;
+}
+
+.performances-heading p {
+  color: #c9b9b8;
+  font-size: clamp(19px, 2vw, 25px);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.heading-rule {
+  width: 65px;
+  height: 2px;
+  margin: 28px auto 0;
+  background: #a00028;
+}
+
+.performance-grid {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+}
+
+.performance-card {
+  display: flex;
+  flex-direction: column;
+  background: #200006;
+  border-bottom: 3px solid #a00028;
+  overflow: hidden;
+}
+
+.performance-image {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  background: #100004;
+}
+
+.performance-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.performance-card:hover .performance-image img {
+  transform: scale(1.035);
+}
+
+.performance-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.3),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.performance-number {
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  left: 22px;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}
+
+.performance-copy {
+  padding: 28px 32px 35px;
+  text-align: center;
+}
+
+.performance-copy h2 {
+  margin-bottom: 12px;
+  color: #f8f2ee;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 3.5vw, 43px);
+  font-weight: 400;
+}
+
+.performance-copy p {
+  max-width: 480px;
+  margin: auto;
+  color: #c9b9b8;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.booking-note {
+  max-width: 800px;
+  margin: 85px auto 0;
+  text-align: center;
+}
+
+.booking-note h2 {
+  color: #f8f2ee;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.booking-note p {
+  color: #c9b9b8;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.booking-link {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 28px;
+  border: 1px solid #a00028;
+  color: #f8f2ee;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.2s ease;
+}
+
+.booking-link:hover {
+  background: #a00028;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .performances-page {
+    padding: 50px 5% 75px;
+  }
+
+  .performance-grid {
+    gap: 22px;
+  }
+
+  .performance-image {
+    height: 300px;
+  }
+
+  .performance-copy {
+    padding: 24px 18px 28px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .performances-page {
+    padding: 40px 18px 65px;
+  }
+
+  .performances-heading {
+    margin-bottom: 40px;
+  }
+
+  .performances-heading h1 {
+    font-size: 48px;
+  }
+
+  .performance-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .performance-image {
+    height: 330px;
+  }
+
+  .performance-copy h2 {
+    font-size: 34px;
+  }
+
+  .performance-copy p {
+    font-size: 19px;
+  }
+
+  .booking-note {
+    margin-top: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .performance-image img {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+  <a class="brand" href="index.html">Belle de Beauvoir</a>
+
+  <nav class="main-nav" aria-label="Main navigation">
+
+    <a href="upcoming-shows.html">Upcoming Shows</a>
+    <a href="repertoire.html">Repertoire</a>
+    <a href="#" data-placeholder>Bookings</a>
+    <a href="#" data-placeholder>Shop</a>
+    <a href="contact.html">Contact</a>
+
+    <div class="social-links">
+
+      <a href="https://www.instagram.com/belledebeauvoir/"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"
+            fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="12" cy="12" r="4"
+            fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <circle cx="17.5" cy="6.8" r="1"
+            fill="currentColor"/>
+        </svg>
+      </a>
+
+      <a href="https://www.facebook.com/belledebeauvoirburlesque/"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor"
+            d="M13.5 21v-8h2.8l.4-3.1h-3.2v-2
+            c0-.9.3-1.5 1.6-1.5h1.7V3.6
+            c-.8-.1-1.7-.2-2.5-.2
+            -2.5 0-4.2 1.5-4.2 4.3v2.2H7.3V13h2.8v8z"/>
+        </svg>
+      </a>
+
+    </div>
+  </nav>
+</header>
+
+<main class="performances-page">
+
+  <header class="performances-heading">
+
+    <span class="eyebrow">Belle de Beauvoir</span>
+
+    <h1>Repertoire</h1>
+
+    <p>
+      An eclectic collection of entertainment,
+      theatrical performance and original cabaret.
+    </p>
+
+    <div class="heading-rule"></div>
+
+  </header>
+
+  <div class="performance-grid">
+
+    <!-- SINGING -->
+
+    <section class="performance-card">
+
+      <div class="performance-image">
+        <img src="images/singing.jpg"
+             alt="Belle de Beauvoir performing live vocals">
+        <span class="performance-number">01 / LIVE MUSIC</span>
+      </div>
+
+      <div class="performance-copy">
+        <h2>Singing</h2>
+        <p>
+          Live vocals, jazz, blues, musical theatre
+          and classic cabaret.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- HOSTING -->
+
+    <section class="performance-card">
+
+      <div class="performance-image">
+        <img src="images/hosting.jpg"
+             alt="Belle de Beauvoir hosting a cabaret show">
+        <span class="performance-number">02 / PRESENTATION</span>
+      </div>
+
+      <div class="performance-copy">
+        <h2>Hosting</h2>
+        <p>
+          Hosting, compèring, audience interaction
+          and event entertainment.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- BURLESQUE -->
+
+    <section class="performance-card">
+
+      <div class="performance-image">
+        <img src="images/burlesque.jpg"
+             alt="Belle de Beauvoir performing burlesque">
+        <span class="performance-number">03 / SHOWGIRL</span>
+      </div>
+
+      <div class="performance-copy">
+        <h2>Burlesque</h2>
+        <p>
+          A repertoire of individual acts,
+          from classic showgirl glamour to
+          theatrical speciality performances.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ORIGINAL PRODUCTIONS -->
+
+    <section class="performance-card">
+
+      <div class="performance-image">
+        <img src="images/productions.jpg"
+             alt="Belle de Beauvoir in an original cabaret production">
+        <span class="performance-number">04 / ORIGINAL WORK</span>
+      </div>
+
+      <div class="performance-copy">
+        <h2>Original Productions</h2>
+        <p>
+          Original shows, touring productions,
+          creative collaborations and live cabaret.
+        </p>
+      </div>
+
+    </section>
+
+  </div>
+
+  <section class="booking-note">
+
+    <h2>Something in mind?</h2>
+
+    <p>
+      Whether you're planning an intimate cabaret,
+      a large-scale event or something entirely
+      out of the ordinary, let's make it memorable.
+    </p>
+
+    <a class="booking-link" href="contact.html">
+      Enquire about bookings
+    </a>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> Belle de Beauvoir</span>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+document.querySelectorAll("[data-placeholder]").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    alert("This page will be connected when it is ready.");
+  });
+});
+</script>
+
+</body>
+</html>
