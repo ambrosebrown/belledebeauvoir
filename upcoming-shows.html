@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upcoming Shows | Belle de Beauvoir</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f2efe9;
+  color: #24211f;
+  font-family: Arial, sans-serif;
+}
+
+.upcoming-shows {
+  padding: clamp(30px, 5vw, 80px);
+}
+
+.shows-heading {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #746b63;
+}
+
+.shows-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 8vw, 100px);
+  font-weight: normal;
+  letter-spacing: -4px;
+  margin: 10px 0;
+}
+
+.shows-intro {
+  color: #746b63;
+  font-size: 15px;
+}
+
+.shows-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 25px;
+}
+
+.show-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: #e7e1d8;
+  overflow: hidden;
+  padding-bottom: 18px;
+}
+
+.show-card img {
+  display: block;
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.show-card:hover img {
+  transform: scale(1.035);
+}
+
+.show-meta {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #746b63;
+  margin: 18px 18px 8px;
+}
+
+.show-title {
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 3vw, 34px);
+  margin: 0 18px 8px;
+}
+
+.show-venue {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #873d35;
+  margin: 0 18px;
+}
+
+.show-card--mumbai {
+  grid-column: 1 / span 6;
+}
+
+.show-card--perth {
+  grid-column: 7 / span 6;
+  margin-top: 55px;
+}
+
+.show-card--adelaide {
+  grid-column: 1 / span 8;
+}
+
+.show-card--adelaide img {
+  height: 470px;
+}
+
+.show-card--bed {
+  grid-column: 9 / span 4;
+  margin-top: 55px;
+}
+
+.show-card--bed img {
+  height: 470px;
+}
+
+.show-card:focus-visible {
+  outline: 3px solid #873d35;
+  outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+  .upcoming-shows {
+    padding: 30px 16px;
+  }
+
+  .shows-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .show-card--mumbai,
+  .show-card--perth,
+  .show-card--adelaide,
+  .show-card--bed {
+    grid-column: auto;
+    margin-top: 0;
+  }
+
+  .show-card img,
+  .show-card--adelaide img,
+  .show-card--bed img {
+    height: 230px;
+  }
+
+  .show-title {
+    font-size: 21px;
+  }
+
+  .show-meta,
+  .show-venue {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 430px) {
+  .shows-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .show-card img,
+  .show-card--adelaide img,
+  .show-card--bed img {
+    height: 300px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section class="upcoming-shows">
+
+  <header class="shows-heading">
+    <p class="eyebrow">
+      Belle de Beauvoir · 2027 touring season
+    </p>
+
+    <h1>Upcoming Shows</h1>
+
+    <p class="shows-intro">
+      Four shows. Three cities. One very busy year.
+    </p>
+  </header>
+
+  <div class="shows-grid">
+
+    <!-- MUMBAI -->
+
+    <a class="show-card show-card--mumbai"
+       href="https://in.bookmyshow.com/events/blues-and-burlesque-greatest-bits-mumbai-fringe/etf8r56z9g"
+       target="_blank" rel="noopener noreferrer">
+
+      <img src="images/mumbai-fringe.png"
+           alt="Blues and Burlesque Greatest Bits">
+
+      <span class="show-meta">01 / India</span>
+
+      <span class="show-title">
+        Blues &amp; Burlesque
+      </span>
+
+      <span class="show-venue">
+        Mumbai Fringe ↗
+      </span>
+    </a>
+
+    <!-- PERTH -->
+
+    <a class="show-card show-card--perth"
+       href="https://fringeworld.com.au/whats-on/blues-and-burlesque-greatest-bits-fw2027"
+       target="_blank" rel="noopener noreferrer">
+
+      <img src="images/perth-fringe.png"
+           alt="Blues and Burlesque with Pete Saunders">
+
+      <span class="show-meta">02 / Australia</span>
+
+      <span class="show-title">
+        Blues &amp; Burlesque
+      </span>
+
+      <span class="show-venue">
+        Perth Fringe ↗
+      </span>
+    </a>
+
+    <!-- ADELAIDE BLUES AND BURLESQUE -->
+
+    <a class="show-card show-card--adelaide"
+       href="https://adelaidefringe.com.au/fringetix/blues-and-burlesque-greatest-bits-af2027"
+       target="_blank" rel="noopener noreferrer">
+
+      <img src="images/adelaide-blues-burlesque.png"
+           alt="Blues and Burlesque live on stage">
+
+      <span class="show-meta">03 / Australia</span>
+
+      <span class="show-title">
+        Blues &amp; Burlesque
+      </span>
+
+      <span class="show-venue">
+        Adelaide Fringe ↗
+      </span>
+    </a>
+
+    <!-- BED -->
+
+    <a class="show-card show-card--bed"
+       href="https://adelaidefringe.com.au/fringetix/bed-af2027"
+       target="_blank" rel="noopener noreferrer">
+
+      <img src="images/bed-adelaide.jpg"
+           alt="The BED IN">
+
+      <span class="show-meta">04 / Australia</span>
+
+      <span class="show-title">
+        BED
+      </span>
+
+      <span class="show-venue">
+        Adelaide Fringe ↗
+      </span>
+    </a>
+
+  </div>
+</section>
+
+</body>
+</html>
